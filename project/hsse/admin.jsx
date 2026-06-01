@@ -220,14 +220,14 @@
   /* ============================================================
      Record editor modal
      ============================================================ */
-  function RecordEditor({ schema, row, rows, onSave, onClose }) {
+  function RecordEditor({ schema, schemaKey, row, rows, onSave, onClose }) {
     const [f, setF] = useState(row);
     const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
     const isNew = !row[schema.idField];
 
     // keep auto fields live (e.g. induction expiry follows induction date)
     useEffect(() => {
-      if (schema.key === 'INDUCTION' && isDate(f.induction_date)) {
+      if (schemaKey === 'INDUCTION' && isDate(f.induction_date)) {
         const exp = addMonths(f.induction_date, 6);
         if (exp !== f.induction_expiry) set('induction_expiry', exp);
       }
@@ -429,7 +429,7 @@
             </div>
           </section>}
         </div>
-        {editing && <RecordEditor schema={schema} row={editing} rows={rows} onSave={saveRow} onClose={() => setEditing(null)} />}
+        {editing && <RecordEditor schema={schema} schemaKey={active} row={editing} rows={rows} onSave={saveRow} onClose={() => setEditing(null)} />}
       </div>);
   }
 
