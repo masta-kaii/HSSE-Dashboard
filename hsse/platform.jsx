@@ -433,7 +433,7 @@ function LoginPage() {
         <div className="login-brand">
           <div className="brand-mark"><span>H</span></div>
           <div>
-            <div className="lt">Kai Asset Forge</div>
+            <div className="lt">Meridian Plant 4</div>
             <div className="ls">HSSE Operations Platform</div>
           </div>
         </div>
@@ -452,13 +452,13 @@ function LoginPage() {
         <form className="login-card" onSubmit={submit}>
           <div className="eyebrow">Secure access</div>
           <h2>Sign in</h2>
-          <p className="sub">{authMode === 'firebase' ? 'Use your Kai Asset Forge HSSE credentials.' : 'Demo environment — pick an account below or type one in.'}</p>
+          <p className="sub">{authMode === 'firebase' ? 'Use your Meridian HSSE credentials.' : 'Demo environment — pick an account below or type one in.'}</p>
 
           {authError && <div className="login-err"><span className="t-ico" style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>!</span>{authError}</div>}
 
           <div className="field">
             <label>Email</label>
-            <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@kaiassetforge.io" required />
+            <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@meridian.io" required />
           </div>
           <div className="field">
             <label>Password</label>

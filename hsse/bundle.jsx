@@ -1371,7 +1371,7 @@ function App() {
           <div className="brand">
             <div className="brand-mark"><span>H</span></div>
             <div>
-              <div className="brand-title">Kai Asset Forge · HSSE</div>
+              <div className="brand-title">Meridian Plant 4 · HSSE</div>
               <div className="brand-sub">Health · Safety · Security · Environment</div>
             </div>
           </div>
@@ -1422,7 +1422,7 @@ function App() {
         <EnvironmentalModule />
 
         <footer style={{ gridColumn: '1/-1', textAlign: 'center', color: 'var(--text-3)', fontSize: 11.5, marginTop: 18, paddingTop: 18, borderTop: '1px solid var(--border)' }}>
-          <span className="mono">Kai Asset Forge · HSSE Dashboard · sample data · {HSSE.UAUC.length} tagged UAUC records · {HSSE.CAPA.length} corrective actions</span>
+          <span className="mono">Meridian Plant 4 · HSSE Dashboard · sample data · {HSSE.UAUC.length} tagged UAUC records · {HSSE.CAPA.length} corrective actions</span>
         </footer>
       </main>
 

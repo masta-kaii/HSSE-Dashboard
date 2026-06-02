@@ -135,7 +135,7 @@
         fields: [
           { key: 'person', label: 'Person name', type: 'text', required: true, half: true },
           { key: 'person_type', label: 'Type', type: 'select', options: ['Employee', 'Contractor'], required: true, half: true },
-          { key: 'company', label: 'Company', type: 'text', required: true, half: true, help: 'e.g. Kai Asset Forge, or contractor firm' },
+          { key: 'company', label: 'Company', type: 'text', required: true, half: true, help: 'e.g. Meridian, or contractor firm' },
           { key: 'area', label: 'Assigned area', type: 'select', options: ZONE_NAMES, required: true, half: true },
           { key: 'induction_date', label: 'Induction date', type: 'date', required: true, half: true },
           { key: 'induction_expiry', label: 'Induction expiry', type: 'date', auto: true, help: 'Auto = induction date + 6 months', half: true },
@@ -143,7 +143,7 @@
           { key: 'ptw_training_type', label: 'PTW training type', type: 'select', options: () => [{ value: '', label: '— none —' }, ...PTW_TYPES().map((t) => ({ value: t, label: t }))], half: true, showIf: (r) => r.ptw_trained },
           { key: 'ptw_training_date', label: 'PTW training date', type: 'date', half: true, showIf: (r) => r.ptw_trained },
         ],
-        newRow: () => ({ person: '', person_type: 'Employee', company: 'Kai Asset Forge', area: ZONE_NAMES()[0], induction_date: todayStr(), induction_expiry: addMonths(todayStr(), 6), ptw_trained: false, ptw_training_type: '', ptw_training_date: '' }),
+        newRow: () => ({ person: '', person_type: 'Employee', company: 'Meridian', area: ZONE_NAMES()[0], induction_date: todayStr(), induction_expiry: addMonths(todayStr(), 6), ptw_trained: false, ptw_training_type: '', ptw_training_date: '' }),
         normalize: (r, rows) => {
           const induction_expiry = isDate(r.induction_date) ? addMonths(r.induction_date, 6) : r.induction_expiry;
           const trained = !!r.ptw_trained && !!r.ptw_training_type;

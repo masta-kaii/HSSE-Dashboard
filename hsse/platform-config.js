@@ -34,7 +34,7 @@ window.HSSE_PLATFORM_CONFIG = {
   /* Who is an admin (can DELETE records)? Two ways, checked in order:
      1. A Firestore doc  users/{uid}  with field  role: "admin"
      2. The signed-in email appears in this list.                 */
-  adminEmails: ["admin@kaiassetforge.io"],
+  adminEmails: ["admin@meridian.io"],
 
   /* ----------------------------------------------------------
      2) GOOGLE SHEET  ←★ EDIT to live-read UAUC from a Sheet
@@ -60,8 +60,8 @@ window.HSSE_PLATFORM_CONFIG = {
      For trying the login + admin-only delete without Firebase.
   */
   demoAccounts: [
-    { email: "admin@kaiassetforge.io",  password: "safety123", name: "Dana Okafor",  role: "admin",  title: "HSSE Manager" },
-    { email: "viewer@kaiassetforge.io", password: "safety123", name: "Sam Reyes",    role: "viewer", title: "Line Supervisor" },
+    { email: "admin@meridian.io",  password: "safety123", name: "Dana Okafor",  role: "admin",  title: "HSSE Manager" },
+    { email: "viewer@meridian.io", password: "safety123", name: "Sam Reyes",    role: "viewer", title: "Line Supervisor" },
   ],
 
   /* Default data source on first load: "demo" | "sheet" | "firebase".
