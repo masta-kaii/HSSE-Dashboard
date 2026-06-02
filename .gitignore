@@ -1,1 +1,13 @@
 hsse-dashboard.zip
+
+# build output
+dist/
+node_modules/
+
+# live config (generated from env on Vercel; copy platform-config.example.js for local dev)
+hsse/platform-config.js
+
+# firebase admin service account key — NEVER commit
+serviceAccountKey.json
+*-service-account*.json
+.firebase/
