@@ -1,25 +1,59 @@
-# CODING AGENTS: READ THIS FIRST
+# Meridian Plant 4 — HSSE Dashboard
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+A single-page **Health · Safety · Security · Environment** dashboard for an
+industrial plant: leading-indicator UAUC analytics (unsafe acts & conditions),
+a safety triangle, zone risk heatmap, CAPA tracking, a 3D risk-relationship
+graph, operational compliance (inspections / permits / training) and
+environmental metrics — with global filters, drill-down panels, and login.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+Built with React 18 + Chart.js, compiled by **Vite**, deployed on **Vercel**.
 
-## What you should do — IMPORTANT
+## Quick start
 
-**Read the chat transcripts first.** There are 2 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+```bash
+npm install
+npm run dev        # Vite dev server
+npm run build      # production build → dist/
+npm run preview    # serve the built dist/
+```
 
-**Read `project/HSSE Dashboard.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Data sources
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+Switchable in-app (avatar menu → *Manage data → Data Source*):
 
-## About the design files
+- **Demo** — sample data in local storage (zero setup; demo logins).
+- **Google Sheet** — live read-only feed from a published CSV.
+- **Firebase Firestore** — shared real-time store with real auth; **admin-only** writes.
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+Configure via `hsse/platform-config.js` (gitignored — copy `hsse/platform-config.example.js`)
+or, on Vercel, via environment variables.
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+## Going live
 
-## Bundle contents
+See **[DEPLOY.md](DEPLOY.md)** for the full guide: Vercel env vars, Firebase
+setup + security rules (`firestore.rules`) + seeding (`npm run seed`), and the
+Google Sheet template.
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `HSSE Dashboard` project files (HTML prototypes, assets, components)
+## Project layout
+
+| Path | What |
+|---|---|
+| `index.html` | dev entry (classic scripts; Vite compiles `.jsx` on the fly) |
+| `hsse/bundle.jsx` | the dashboard UI — **authoritative** compiled unit |
+| `hsse/platform.jsx` | auth, data sources, login, add/delete |
+| `hsse/admin.jsx` | admin data console |
+| `hsse/data.js` · `derive.js` | sample dataset + computed rollups (`window.HSSE`) |
+| `hsse/platform-config.example.js` | config template |
+| `src/globals.js` | exposes React/ReactDOM/Chart on `window` (loaded first) |
+| `scripts/build.mjs` | production build orchestrator |
+| `scripts/seed.mjs` | Firestore seeder |
+| `firestore.rules` | Firestore security rules (admins-only writes) |
+
+> The split `hsse/lib.jsx`, `kpi.jsx`, `uauc.jsx`, … `app.jsx` are historical
+> editing fragments and are **stale** relative to `hsse/bundle.jsx`. Edit
+> `bundle.jsx` / `platform.jsx` / `admin.jsx` directly.
+
+---
+
+_Originally designed in Claude Design and handed off as an HTML/CSS/JS prototype;
+the chat transcripts are preserved in `chats/`._

@@ -716,7 +716,7 @@ function PlatformBar() {
   const [addOpen, setAddOpen] = useState(false);
   return (
     <React.Fragment>
-      {p.canWrite ?
+      {(p.canWrite && p.isAdmin) ?
         <div className="btn-add" style={{ position: 'relative' }}>
           <button className="btn btn-amber" onClick={() => setAddOpen(true)}>＋ Add data</button>
           <div className="guide-pop">
@@ -725,7 +725,7 @@ function PlatformBar() {
               <li>Click <b>+ Add data</b> to log an unsafe act or condition.</li>
               <li>It appears instantly in the trend, category breakdown &amp; risk graph.</li>
               <li>To <b>delete</b>: open a Category or Zone panel, hover a record &amp; click <span className="kbd">🗑</span>.</li>
-              <li>Deleting needs an <b>admin</b> account.</li>
+              <li>Adding &amp; deleting both need an <b>admin</b> account.</li>
             </ol>
           </div>
         </div>
@@ -733,8 +733,11 @@ function PlatformBar() {
         <div className="btn-add" style={{ position: 'relative' }}>
           <button className="btn" disabled style={{ opacity: .55 }}>＋ Add data</button>
           <div className="guide-pop">
-            <h5>Read-only source</h5>
-            <ol><li>The Google Sheet source is read-only.</li><li>Edit rows in the Sheet, or switch to Demo / Firebase to add here.</li></ol>
+            {p.canWrite
+              ? <React.Fragment><h5>Admin access required</h5>
+                  <ol><li>Logging observations is restricted to <b>admin</b> accounts.</li><li>Sign in with an admin account to add or delete records.</li></ol></React.Fragment>
+              : <React.Fragment><h5>Read-only source</h5>
+                  <ol><li>The Google Sheet source is read-only.</li><li>Edit rows in the Sheet, or switch to Demo / Firebase to add here.</li></ol></React.Fragment>}
           </div>
         </div>}
       <div className="tb-divider" />

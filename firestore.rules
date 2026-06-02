@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// HSSE Dashboard — Firestore security rules.
+// Mirrors the app's admin model (hsse/platform.jsx): an admin is either
+// listed in the `admins/{email}` allowlist (seeded from platform-config
+// adminEmails) OR has users/{uid}.role == 'admin'.
+// Per the go-live decision, ALL observation writes are admin-only;
+// every signed-in user may read.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower())) ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        )
+      );
+    }
+
+    // UAUC observations — signed-in read; admin-only create/update/delete.
+    match /uauc_observations/{doc} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Admin-managed datasets: CAPA, INSPECTIONS, PERMITS, TRAINING,
+    // ENVIRONMENTAL, INDUCTION, ZONES (written via saveDataset()).
+    match /datasets/{key} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // A user may read their own role doc; only admins manage roles.
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if isAdmin();
+    }
+
+    // Admin allowlist (doc id = lowercased email). Readable by signed-in
+    // users (rules use exists() internally); writable only by admins.
+    // NOTE: the first admin is bootstrapped by the seed script, which uses
+    // the Admin SDK and bypasses these rules.
+    match /admins/{email} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
