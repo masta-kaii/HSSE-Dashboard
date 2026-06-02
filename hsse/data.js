@@ -346,7 +346,7 @@
   // Safety Induction & PTW Training records (people: emp + contractor)
   // Induction validity = 6 months. PTW training validity = 24 months.
   // ============================================================
-  const COMPANIES_EMP = ['Meridian'];
+  const COMPANIES_EMP = ['Kai Asset Forge'];
   const COMPANIES_CON = ['Apex Contracting', 'Vortex Industrial', 'Delta Mech Services', 'Helix Scaffolding'];
   const IND_NAMES = ['J. Mwangi', 'A. Silva', 'R. Kovac', 'T. Olsen', 'M. Diallo', 'K. Brooks',
     'S. Nakamura', 'P. Andersson', 'L. Romero', 'D. Owusu', 'C. Vance', 'B. Petrov',
@@ -367,7 +367,7 @@
       record_id: 'IND-' + String(101 + i),
       person: name,
       person_type: isContractor ? 'Contractor' : 'Employee',
-      company: isContractor ? pick(COMPANIES_CON) : 'Meridian',
+      company: isContractor ? pick(COMPANIES_CON) : 'Kai Asset Forge',
       area: pick(ZONES).name,
       induction_date: fmt(indDate),
       induction_expiry: fmt(indExpiry),
